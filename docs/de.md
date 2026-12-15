@@ -1,21 +1,25 @@
 # STCL Limoges
 
-STCL Limoges-Integration für Gladys Assistant.
+Nächste Abfahrten des STCL-Netzes in Limoges.
 
 ## Installation
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **STCL Limoges** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+Installieren Sie **STCL Limoges** aus dem Store für externe Integrationen von Gladys (Integrationen) und warten Sie, bis der Container gestartet ist.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Tragen Sie die **Feed-URL** (HTTPS-Adresse des SIRI-Lite-Echtzeitfeeds „stop-monitoring“ des Netzes), die **Haltestellen-Kennung** (SIRI-`MonitoringRef`) und optional Haltestellenname, Warnschwelle und Aktualisierungsintervall ein. Die Schaltfläche **Feed testen** prüft die Einstellungen. Der Zugriff erfolgt über die Cloud; die Integration ist auf Frankreich beschränkt. Der Betreiber veröffentlicht keine stabile öffentliche Feed-Adresse: Verwenden Sie den Endpunkt, auf den Sie Zugriff haben.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Die Haltestelle erscheint als Gerät mit zwei Sensoren: Minuten bis zur nächsten und zur folgenden Abfahrt. Fügen Sie es Ihren Dashboards hinzu.
+
+## Szenen und Dashboards
+
+- **Auslöser** _Baldige Abfahrt_: feuert einmal pro Fahrt, wenn das nächste Fahrzeug die Warnschwelle erreicht; Filter nach Linie; Variablen `line`, `destination`, `minutes`, `stop`.
+- **Aktion** _Nächste Abfahrt abrufen_: liest den Feed und liefert `found`, `line`, `destination`, `minutes` (optionaler Linienfilter).
+- **Widget** _Nächste Abfahrten_: nächste Abfahrt, Liste der kommenden Fahrten und Aktualisieren-Schaltfläche.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-stcl-limoges/issues).
+Fragen Sie im [Gladys-Community-Forum](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-stcl-limoges/issues).
