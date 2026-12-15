@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the STCL Limoges integration, created from the Gladys JavaScript template.
+- Stop device with the minutes before the next two departures, read from a SIRI Lite real-time feed (cloud, France only).
+- `departure_soon` scene trigger, `get_next_departure` scene action and `next_departures` dashboard widget.
+- `test_feed` configuration action; manifest texts and docs in English, French, German and Spanish.
+
+### Changed
+
+- Integration SDK updated to its latest version.
+
+### Removed
+
+- The template's demo devices, weather provider and example scene entries.
 
 [Unreleased]: https://github.com/gboulvin/gladys-stcl-limoges/commits/main

@@ -3,177 +3,314 @@
   "type": "device",
   "name": "STCL Limoges",
   "description": {
-    "en": "Réseau de Limoges",
-    "fr": "Intégration STCL Limoges pour Gladys Assistant.",
-    "de": "STCL Limoges-Integration für Gladys Assistant.",
-    "es": "Integración de STCL Limoges para Gladys Assistant."
+    "en": "Next bus and tram departures of the Limoges STCL network",
+    "fr": "Prochains passages des bus du réseau STCL de Limoges",
+    "de": "Nächste Abfahrten des STCL-Netzes in Limoges",
+    "es": "Próximas salidas de la red STCL de Limoges"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-stcl-limoges:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-stcl-limoges/main/cover.png",
   "categories": ["transport"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Give the HTTPS address of the network's real-time SIRI Lite feed and the identifier of your stop: the integration shows the next departures.",
+        "fr": "Indiquez l'adresse HTTPS du flux temps réel SIRI Lite du réseau et l'identifiant de votre arrêt : l'intégration affiche les prochains passages.",
+        "de": "Geben Sie die HTTPS-Adresse des SIRI-Lite-Echtzeitfeeds und die Kennung Ihrer Haltestelle an: Die Integration zeigt die nächsten Abfahrten.",
+        "es": "Indique la dirección HTTPS del flujo en tiempo real SIRI Lite y el identificador de su parada: la integración muestra las próximas salidas."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "feed_url",
+      "type": "string",
+      "label": {
+        "en": "Feed URL",
+        "fr": "URL du flux",
+        "de": "Feed-URL",
+        "es": "URL del flujo"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "HTTPS address of the SIRI Lite stop-monitoring feed.",
+        "fr": "Adresse HTTPS du flux SIRI Lite « stop-monitoring ».",
+        "de": "HTTPS-Adresse des SIRI-Lite-Feeds (stop-monitoring).",
+        "es": "Dirección HTTPS del flujo SIRI Lite (stop-monitoring)."
+      },
+      "placeholder": {
+        "en": "https://…",
+        "fr": "https://…",
+        "de": "https://…",
+        "es": "https://…"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": ""
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "stop_ref",
+      "type": "string",
+      "label": {
+        "en": "Stop identifier",
+        "fr": "Identifiant de l'arrêt",
+        "de": "Haltestellen-Kennung",
+        "es": "Identificador de la parada"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "description": {
+        "en": "SIRI MonitoringRef of your stop.",
+        "fr": "MonitoringRef SIRI de votre arrêt.",
+        "de": "SIRI-MonitoringRef Ihrer Haltestelle.",
+        "es": "MonitoringRef SIRI de su parada."
+      },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "default": ""
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "stop_name",
+      "type": "string",
+      "label": {
+        "en": "Stop name",
+        "fr": "Nom de l'arrêt",
+        "de": "Haltestellenname",
+        "es": "Nombre de la parada"
+      },
+      "description": {
+        "en": "Name shown in Gladys.",
+        "fr": "Nom affiché dans Gladys.",
+        "de": "In Gladys angezeigter Name.",
+        "es": "Nombre mostrado en Gladys."
+      },
+      "placeholder": {
+        "en": "e.g. Gare des Bénédictins",
+        "fr": "ex. Gare des Bénédictins",
+        "de": "z. B. Gare des Bénédictins",
+        "es": "p. ej. Gare des Bénédictins"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": ""
+    },
+    {
+      "key": "alert_minutes",
+      "type": "number",
+      "label": {
+        "en": "Alert threshold (min)",
+        "fr": "Seuil d'alerte (min)",
+        "de": "Warnschwelle (Min.)",
+        "es": "Umbral de alerta (min)"
+      },
+      "description": {
+        "en": "The departure_soon trigger fires at or below this many minutes.",
+        "fr": "Le déclencheur departure_soon part à ce nombre de minutes ou moins.",
+        "de": "Der Auslöser departure_soon feuert bei dieser Minutenzahl oder weniger.",
+        "es": "El disparador departure_soon se activa con estos minutos o menos."
+      },
+      "required": false,
+      "default": 5,
+      "min": 1,
+      "max": 60
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the feed is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du flux, en secondes (une minute minimum).",
+        "de": "Wie oft der Feed gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del flujo, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_feed",
+      "label": {
+        "en": "Test the feed",
+        "fr": "Tester le flux",
+        "de": "Feed testen",
+        "es": "Probar el flujo"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "departure_soon",
+      "label": {
+        "en": "Departure soon",
+        "fr": "Passage imminent",
+        "de": "Baldige Abfahrt",
+        "es": "Salida inminente"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The next vehicle reaches the alert threshold at your stop.",
+        "fr": "Le prochain véhicule atteint le seuil d'alerte à votre arrêt.",
+        "de": "Das nächste Fahrzeug erreicht an Ihrer Haltestelle die Warnschwelle.",
+        "es": "El próximo vehículo alcanza el umbral de alerta en su parada."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line (empty = any)",
+            "fr": "Ligne (vide = toutes)",
+            "de": "Linie (leer = alle)",
+            "es": "Línea (vacío = todas)"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "line",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes before departure",
+            "fr": "Minutes avant le passage",
+            "de": "Minuten bis zur Abfahrt",
+            "es": "Minutos hasta la salida"
+          }
+        },
+        {
+          "key": "stop",
+          "type": "string",
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "get_next_departure",
+      "label": {
+        "en": "Get the next departure",
+        "fr": "Obtenir le prochain passage",
+        "de": "Nächste Abfahrt abrufen",
+        "es": "Obtener la próxima salida"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Read the feed now and return the next departure of the stop.",
+        "fr": "Lit le flux maintenant et renvoie le prochain passage de l'arrêt.",
+        "de": "Liest den Feed jetzt und liefert die nächste Abfahrt der Haltestelle.",
+        "es": "Lee el flujo ahora y devuelve la próxima salida de la parada."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line (empty = any)",
+            "fr": "Ligne (vide = toutes)",
+            "de": "Linie (leer = alle)",
+            "es": "Línea (vacío = todas)"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "found",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Departure found",
+            "fr": "Passage trouvé",
+            "de": "Abfahrt gefunden",
+            "es": "Salida encontrada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes before departure",
+            "fr": "Minutes avant le passage",
+            "de": "Minuten bis zur Abfahrt",
+            "es": "Minutos hasta la salida"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "next_departures",
+      "label": {
+        "en": "Next departures",
+        "fr": "Prochains passages",
+        "de": "Nächste Abfahrten",
+        "es": "Próximas salidas"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Next departures of your stop, with a refresh button.",
+        "fr": "Prochains passages de votre arrêt, avec un bouton d'actualisation.",
+        "de": "Nächste Abfahrten Ihrer Haltestelle mit Aktualisieren-Schaltfläche.",
+        "es": "Próximas salidas de su parada, con botón de actualización."
+      },
+      "icon": "bus",
       "action_timeout_seconds": 15
     }
-  ]
+  ],
+  "countries": ["FR"]
 }

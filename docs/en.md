@@ -1,21 +1,25 @@
 # STCL Limoges
 
-Réseau de Limoges
+Next bus and tram departures of the Limoges STCL network.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **STCL Limoges** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+Install **STCL Limoges** from the external integrations store of Gladys (Integrations), then wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Fill in the **feed URL** (HTTPS address of the network's real-time SIRI Lite stop-monitoring feed), the **stop identifier** (SIRI `MonitoringRef`) and, optionally, the stop name, the alert threshold and the refresh interval. Use the **Test the feed** button to check the settings. Access is through the cloud; the integration is limited to France. The operator does not publish a stable public feed address: use the endpoint you have access to.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The stop shows up as a device with two sensors: minutes before the next and the following departure. Add it to your dashboards.
+
+## Scenes and dashboards
+
+- **Trigger** _Departure soon_: fires once per passage when the next vehicle is at or below the alert threshold; filter by line; variables `line`, `destination`, `minutes`, `stop`.
+- **Action** _Get the next departure_: reads the feed and returns `found`, `line`, `destination`, `minutes` (optional line filter).
+- **Widget** _Next departures_: next departure, list of upcoming passages and a refresh button.
 
 ## Help
 
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-stcl-limoges/issues).
+Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-stcl-limoges/issues).
